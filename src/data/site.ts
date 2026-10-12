@@ -15,7 +15,7 @@ export const services = [
 
 export type ProjectCategory = 'roofing' | 'cleaning' | 'landscaping' | 'other';
 export const projects = [
-  { name: 'Your Roofing Project', industry: 'Roofing & Construction', category: 'roofing', description: 'Replace this card with a real client website, project summary, and verified live link.', tech: ['Astro', 'SEO'], image: '/images/roofing.avif' },
-  { name: 'Your Cleaning Project', industry: 'Cleaning Services', category: 'cleaning', description: 'A clearly labeled portfolio placeholder ready for your real screenshot and details.', tech: ['Responsive UI', 'Forms'], image: '/images/cleaning.avif' },
-  { name: 'Your Landscaping Project', industry: 'Tree Services & Landscaping', category: 'landscaping', description: 'Add a real project here to show prospects the quality and relevance of your work.', tech: ['Performance', 'Local SEO'], image: '/images/landscaping.avif' },
+  { name: 'Your Roofing Project', industry: 'Roofing & Construction', category: 'roofing', description: 'Replace this card with a real client website, project summary, and verified live link.', tech: ['Astro', 'SEO'], image: '/images/roofing.avif', liveUrl: null, detailsUrl: null, placeholder: true },
+  { name: 'Your Cleaning Project', industry: 'Cleaning Services', category: 'cleaning', description: 'A clearly labeled portfolio placeholder ready for your real screenshot and details.', tech: ['Responsive UI', 'Forms'], image: '/images/cleaning.avif', liveUrl: null, detailsUrl: null, placeholder: true },
+  { name: 'ALBY Tree Service LLC', industry: 'Tree Services', category: 'landscaping', description: 'A service-focused website for a West Georgia tree care company, presenting tree removal, trimming, stump grinding, service areas, and 24/7 emergency response.', tech: ['Astro', 'Local SEO', 'Conversion Tracking'], image: '/images/alby-tree-service.avif', liveUrl: 'https://albytreeservicellc.com/', detailsUrl: null, placeholder: false },
 ] as const;
