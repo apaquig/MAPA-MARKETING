@@ -1,0 +1,4 @@
+---
+import { services } from '../data/site';
+---
+<section class="section" id="services"><div class="section-head"><div><p class="eyebrow">Clear packages</p><h2>Web Design Solutions<br>Built for Your Business.</h2></div><p>Start with the right foundation today, with room to grow tomorrow.</p></div><div class="service-grid">{services.map((s,i)=><article class:list={['service-card',{featured:s.featured}]}><div class="service-top"><span>0{i+1}</span>{s.featured&&<small>Most popular</small>}</div><h3>{s.name}</h3><p>{s.fit}</p><div class="price"><small>Starting at</small><strong>{s.price}</strong></div><ul>{s.features.map(f=><li>{f}</li>)}</ul><a class:list={['button',{outline:!s.featured}]} href="#quote" data-service={s.name}>Request a Quote</a></article>)}</div><p class="fine-print">Final pricing depends on project scope, content needs, and required integrations.</p></section>

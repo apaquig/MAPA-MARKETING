@@ -1,0 +1,1 @@
+{"name":"mapa-marketing","type":"module","version":"1.0.0","scripts":{"dev":"astro dev","build":"astro build","preview":"astro preview","check":"astro check"},"dependencies":{"@astrojs/check":"^0.9.4","astro":"^5.15.3","typescript":"^5.9.3"}}

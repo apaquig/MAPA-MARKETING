@@ -1,0 +1,21 @@
+export const business = {
+  name: 'MAPA Marketing',
+  email: 'hello@example.com',
+  phone: '+1 (000) 000-0000',
+  phoneHref: 'tel:+10000000000',
+  canonical: 'https://example.com',
+  webhookUrl: '', // Add a secure server endpoint here. Never expose private keys.
+};
+
+export const services = [
+  { name: 'Starter Website', price: '$499', fit: 'New local businesses ready to establish a credible online presence.', featured: false, features: ['Up to 3 focused pages', 'Mobile-first responsive design', 'Contact and quote form', 'Foundational on-page SEO'] },
+  { name: 'Business Website', price: '$999', fit: 'Growing companies that need room to explain services and win trust.', featured: true, features: ['Up to 7 strategic pages', 'Conversion-focused page structure', 'Service and project sections', 'Analytics-ready setup'] },
+  { name: 'Local SEO Website', price: '$1,799', fit: 'Service businesses building a scalable foundation for local search.', featured: false, features: ['Location-focused architecture', 'Technical SEO foundation', 'Service-area content system', 'Schema and performance setup'] },
+];
+
+export type ProjectCategory = 'roofing' | 'cleaning' | 'landscaping' | 'other';
+export const projects = [
+  { name: 'Your Roofing Project', industry: 'Roofing & Construction', category: 'roofing', description: 'Replace this card with a real client website, project summary, and verified live link.', tech: ['Astro', 'SEO'], image: '/images/roofing.avif' },
+  { name: 'Your Cleaning Project', industry: 'Cleaning Services', category: 'cleaning', description: 'A clearly labeled portfolio placeholder ready for your real screenshot and details.', tech: ['Responsive UI', 'Forms'], image: '/images/cleaning.avif' },
+  { name: 'Your Landscaping Project', industry: 'Tree Services & Landscaping', category: 'landscaping', description: 'Add a real project here to show prospects the quality and relevance of your work.', tech: ['Performance', 'Local SEO'], image: '/images/landscaping.avif' },
+] as const;
