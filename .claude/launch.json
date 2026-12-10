@@ -6,12 +6,13 @@
       "runtimeExecutable": "npm",
       "runtimeArgs": [
         "run",
-        "start",
-        "--",
-        "-p",
-        "3100"
+        "start"
       ],
-      "port": 3100
+      "port": 3100,
+      "env": {
+        "HOST": "127.0.0.1",
+        "PORT": "3100"
+      }
     },
     {
       "name": "mapa-dev",
@@ -20,7 +21,7 @@
         "run",
         "dev",
         "--",
-        "-p",
+        "--port",
         "3101"
       ],
       "port": 3101

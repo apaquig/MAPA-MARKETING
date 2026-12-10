@@ -81,7 +81,7 @@ export const oneTimePackages: OneTimePackage[] = [
     ],
     notIncluded: [
       l("Monthly management", "Gestión mensual"),
-      l("CRM licence", "Licencia del CRM"),
+      l("CRM licence ($75/month, billed separately)", "Licencia del CRM ($75/mes, se factura aparte)"),
       l("Advertising budget", "Inversión publicitaria"),
     ],
     cta: l("Get Started", "Comenzar"),

@@ -8,9 +8,12 @@ export function PageHero({
   locale: Locale; crumbs: { name: string; path: string }[]; eyebrow?: string; title: string; sub?: string; children?: ReactNode; aside?: ReactNode;
 }) {
   return (
-    <section className="relative overflow-hidden bg-ink pb-16 pt-8 text-white on-dark sm:pb-24">
-      <div aria-hidden="true" className="dot-grid absolute inset-0 [mask-image:radial-gradient(ellipse_at_80%_0%,black,transparent_65%)]" />
-      <div aria-hidden="true" className="absolute -right-32 -top-32 h-96 w-96 rounded-full bg-red/20 blur-[120px]" />
+    <section className="relative overflow-hidden bg-[linear-gradient(110deg,#0a0a0b_0%,#0a0a0b_50%,#3d0910_78%,#a3111d_100%)] pb-24 pt-8 text-white on-dark sm:pb-36">
+      <svg className="pointer-events-none absolute inset-x-0 bottom-0 h-16 w-full sm:h-24" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M0 60C260 10 520 20 760 60s480 30 680-30v90H0z" fill="#fff" fillOpacity=".25" />
+        <path d="M0 90C260 50 520 60 760 90s480 20 680-20v50H0z" fill="#fff" />
+      </svg>
+      {!aside && <img src="/images/hero-art.svg" alt="" width="480" height="420" className="pointer-events-none absolute right-8 top-1/2 hidden w-[28rem] -translate-y-1/2 xl:block" />}
       <div className="container-x relative">
         <Breadcrumbs locale={locale} items={crumbs} dark />
         <div className={`mt-10 grid gap-12 ${aside ? "lg:grid-cols-[1.1fr_1fr] lg:items-center" : ""}`}>

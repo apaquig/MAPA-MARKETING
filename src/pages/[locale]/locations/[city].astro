@@ -1,0 +1,15 @@
+---
+import Base from "../../../layouts/Base.astro";
+import { locales, type Locale } from "@/content/types";
+import View, { meta } from "@/views/Location";
+import { publishedCities } from "@/content/cities";
+export function getStaticPaths() {
+  return locales.flatMap((locale) => publishedCities().map((c) => ({ params: { locale, city: c.slug } })));
+}
+const locale = Astro.params.locale as Locale;
+const { city } = Astro.params as { city: string };
+const m = meta(locale, city)!;
+---
+<Base locale={locale} meta={m}>
+  <View locale={locale} city={city} />
+</Base>

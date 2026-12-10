@@ -8,9 +8,9 @@ Nothing below was invented. Each item is either hidden in the UI, driven by an e
 - [ ] OG/social share image (not created).
 
 ## 2. Business data (`.env`, see `.env.example`)
-- [ ] Production domain → `NEXT_PUBLIC_SITE_URL` (canonicals, sitemap, hreflang, schema all use it; `robots.txt` blocks everything on localhost).
+- [ ] Production domain → `PUBLIC_SITE_URL` (canonicals, sitemap, hreflang, schema all use it; `robots.txt` blocks everything on localhost).
 - [ ] Legal entity name (`site.legalName`), business email, phone (display + E.164), **WhatsApp number** (floating button appears only when set), social profile URLs.
-- [ ] Booking calendar embed URL (`NEXT_PUBLIC_BOOKING_URL`). Without it `/book-a-call` shows a contact fallback.
+- [ ] Booking calendar embed URL (`PUBLIC_BOOKING_URL`). Without it `/book-a-call` shows a contact fallback.
 - [ ] Google Business Profile link — seeded from the old site (`https://share.google/roZiLY2ePPz78qgmF`). Confirm it is the right profile.
 - [ ] No physical address is published anywhere (service-area only). Add one only if a real, verifiable location exists.
 
@@ -42,7 +42,7 @@ Nothing below was invented. Each item is either hidden in the UI, driven by an e
 - “Digital Business Transformation” shows $4,700 individual value / $700 saving exactly as briefed; no breakdown of the $4,700 is published (none was provided).
 
 ## 7. Case studies & proof
-- [ ] **Written authorisation** to show the 10 client sites on `/case-studies` (they came from the previous version of the site; screenshots in `public/images/`; `authorized: true` in `cases.ts` reflects that they were already public, not a verified permission). Set `false` to hide any.
+- [ ] **Written authorisation** to show the 9 client sites on `/case-studies` (they came from the previous version of the site; screenshots in `public/images/`; `authorized: true` in `cases.ts` reflects that they were already public, not a verified permission). Set `false` to hide any.
 - [ ] To publish a full case page add `problem`, `strategy` and ≥1 verified `results` entry (with period + source) to the entry. No metrics or testimonials exist today, so none are shown.
 - [ ] Two old placeholder images (`roofing.avif`, `cleaning.avif`, `landscaping.avif`) are unused; delete when ready.
 
@@ -53,7 +53,7 @@ Nothing below was invented. Each item is either hidden in the UI, driven by an e
 - [ ] Blog: 2 starter articles exist; plan a content calendar around the target keywords.
 
 ## 9. Infra
-- [ ] Docker image **not built here** (Docker daemon was not running). Run `docker compose build` once on your machine/VPS.
+- [ ] Production run on the VPS (Node ≥ 22.12 + process manager such as systemd/pm2, optional Nginx) not exercised here; only the local `node dist/server/entry.mjs` run was tested.
 - [ ] `.openai/hosting.json` (old static hosting of `dist/`) was left untouched and no longer applies — this is a Node app.
 - [ ] Cloudflare/VPS/DNS setup — not touched.
 

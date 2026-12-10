@@ -1,7 +1,6 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { useRouter } from "next/navigation";
 import type { Locale } from "@/content/types";
 import { CRM_LICENSE_PRICE, addons, fmtUSD, monthlyPlans, oneTimePackages, type Addon, type MonthlyId, type OneTimeId } from "@/content/packages";
 import { buildQuote, emptySelection, type Selection } from "@/lib/pricing";
@@ -34,7 +33,6 @@ function Option({
 }
 
 export function Calculator({ locale }: { locale: Locale }) {
-  const router = useRouter();
   const [sel, setSel] = useState<Selection>(emptySelection);
   const q = useMemo(() => buildQuote(sel), [sel]);
   const n = q.selection;
@@ -57,7 +55,7 @@ export function Calculator({ locale }: { locale: Locale }) {
   const submit = () => {
     saveProposal(q.selection);
     track("customize_plan", { option: "request_proposal", value: q.firstMonth, currency: "USD" });
-    router.push(`${href(locale, "/contact")}?source=calculator`);
+    window.location.assign(`${href(locale, "/contact")}?source=calculator`);
   };
 
   const subTotalLabel = (v: number, suffix = "") => `${fmtUSD(v)}${suffix}`;

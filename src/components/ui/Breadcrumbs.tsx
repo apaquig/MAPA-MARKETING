@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/ui/Link";
 import type { Locale } from "@/content/types";
 import { t } from "@/lib/i18n";
 import { JsonLd } from "@/components/seo/JsonLd";

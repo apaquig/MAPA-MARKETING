@@ -1,0 +1,15 @@
+---
+import Base from "../../../layouts/Base.astro";
+import { locales, type Locale } from "@/content/types";
+import View, { meta } from "@/views/CaseDetail";
+import { publicCaseStudies, hasFullStory } from "@/content/cases";
+export function getStaticPaths() {
+  return locales.flatMap((locale) => publicCaseStudies().filter(hasFullStory).map((c) => ({ params: { locale, slug: c.slug } })));
+}
+const locale = Astro.params.locale as Locale;
+const { slug } = Astro.params as { slug: string };
+const m = meta(locale, slug)!;
+---
+<Base locale={locale} meta={m}>
+  <View locale={locale} slug={slug} />
+</Base>

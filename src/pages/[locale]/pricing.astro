@@ -1,0 +1,18 @@
+---
+import Base from "../../layouts/Base.astro";
+import { locales, type Locale } from "@/content/types";
+import View, { meta } from "@/views/Pricing";
+import { MonthlyPlans } from "@/components/pricing/MonthlyPlans";
+import { Calculator } from "@/components/pricing/Calculator";
+export function getStaticPaths() {
+  return locales.map((locale) => ({ params: { locale } }));
+}
+
+const locale = Astro.params.locale as Locale;
+---
+<Base locale={locale} meta={meta(locale)}>
+  <View locale={locale}>
+    <Fragment slot="monthly"><MonthlyPlans client:visible={{ rootMargin: "300px" }} locale={locale} /></Fragment>
+    <Fragment slot="calculator"><Calculator client:visible={{ rootMargin: "300px" }} locale={locale} /></Fragment>
+  </View>
+</Base>

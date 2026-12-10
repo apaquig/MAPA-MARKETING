@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/ui/Link";
 import type { Locale } from "@/content/types";
 import { services } from "@/content/services";
 import { pillars, site } from "@/content/site";

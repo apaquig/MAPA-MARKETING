@@ -1,25 +1,22 @@
 "use client";
 
-import Link from "next/link";
+import Link from "@/components/ui/Link";
 import { useEffect, useState } from "react";
-import { usePathname } from "next/navigation";
 import { Icon } from "@/components/ui/Icon";
 import { LangSwitch } from "./LangSwitch";
 import type { Locale } from "@/content/types";
 
 export interface NavItem { label: string; href: string }
 
-export function MobileNav({ locale, items, services, labels, cta }: {
+export function MobileNav({ locale, path, items, services, labels, cta }: {
   locale: Locale;
+  path: string;
   items: NavItem[];
   services: NavItem[];
   labels: { open: string; close: string; services: string; main: string };
   cta: NavItem;
 }) {
   const [open, setOpen] = useState(false);
-  const pathname = usePathname();
-
-  useEffect(() => setOpen(false), [pathname]);
   useEffect(() => {
     document.body.style.overflow = open ? "hidden" : "";
     const onKey = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
@@ -28,7 +25,7 @@ export function MobileNav({ locale, items, services, labels, cta }: {
   }, [open]);
 
   return (
-    <div className="lg:hidden">
+    <div className="xl:hidden">
       <button
         type="button"
         aria-expanded={open}
@@ -55,7 +52,7 @@ export function MobileNav({ locale, items, services, labels, cta }: {
             </ul>
             <div className="mt-8 flex items-center gap-3">
               <Link href={cta.href} className="btn btn-primary flex-1">{cta.label}</Link>
-              <LangSwitch locale={locale} />
+              <LangSwitch locale={locale} path={path} />
             </div>
           </nav>
         </div>

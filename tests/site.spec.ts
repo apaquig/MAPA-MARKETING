@@ -6,6 +6,13 @@ const BASE_PATHS = ["", "/about", "/services", "/pricing", "/industries", "/case
   "/blog/what-is-a-crm-for-a-small-business", "/blog/get-your-business-ready-for-ai-search",
   ...SLUGS_SERVICES.map((s) => `/services/${s}`), ...SLUGS_IND.map((s) => `/industries/${s}`)];
 
+/** Islands hydrate lazily (client:visible); wait until the one under test is interactive. */
+const hydrated = async (page: Page, component: string) => {
+  const island = page.locator(`astro-island[component-url*="${component}"]`).first();
+  await island.scrollIntoViewIfNeeded();
+  await expect(island).not.toHaveAttribute("ssr", "");
+};
+
 const noOverflow = async (page: Page) => {
   const { sw, cw } = await page.evaluate(() => ({ sw: document.documentElement.scrollWidth, cw: document.documentElement.clientWidth }));
   expect(sw, "horizontal overflow").toBeLessThanOrEqual(cw + 1);
@@ -92,6 +99,7 @@ test("prices come from the single source: pricing page, service page and llms.tx
 
 test("monthly plans: CRM toggle updates totals", async ({ page }) => {
   await page.goto("/en/pricing");
+  await hydrated(page, "MonthlyPlans");
   const sw = page.locator("#monthly").getByRole("switch");
   await page.locator("#monthly label", { hasText: "Optional: GoHighLevel CRM licence" }).click();
   await expect(sw).toBeChecked();
@@ -109,6 +117,7 @@ test.describe("calculator", () => {
 
   test("no double charging and correct totals", async ({ page }) => {
     await page.goto("/en/pricing");
+    await hydrated(page, "Calculator");
     await pick(page, "Digital Business Transformation").click();
     await expect(pick(page, "CRM & Business Automation").locator("input")).toBeDisabled();
     await expect(pick(page, "Social Media & Marketing Automation").locator("input")).toBeDisabled();
@@ -125,6 +134,7 @@ test.describe("calculator", () => {
 
   test("proposal hands off to the contact form and reaches the CRM with server-side pricing", async ({ page, request }) => {
     await page.goto("/en/pricing");
+    await hydrated(page, "Calculator");
     await pick(page, "Social Media & Marketing Automation").click();
     await pick(page, "Business Growth").click();
     await page.getByRole("button", { name: /request my custom proposal/i }).click();
@@ -195,13 +205,14 @@ test("WhatsApp button appears only because a number is configured", async ({ pag
   await expect(page.getByRole("link", { name: "Chat on WhatsApp" })).toHaveAttribute("href", "https://wa.me/12015550100");
 });
 
-test("method timeline is interactive and keyboard accessible", async ({ page }) => {
+test("home is short and clear: hero, services, steps, cases and one call to action", async ({ page }) => {
   await page.goto("/en");
-  const tab = (n: string) => page.getByRole("tab", { name: new RegExp(n) });
-  await tab("Automate").click();
-  await expect(page.getByRole("tabpanel")).toContainText("Instant replies");
-  await tab("Automate").press("ArrowRight");
-  await expect(page.getByRole("tabpanel")).toContainText("Monthly reporting");
+  await expect(page.getByRole("heading", { level: 1 })).toContainText("Grow");
+  await expect(page.locator("main section")).toHaveCount(5);
+  await expect(page.locator("#services li")).toHaveCount(8);
+  await expect(page.locator("main")).not.toContainText("$800");
+  await expect(page.getByRole("link", { name: "See pricing" }).first()).toHaveAttribute("href", "/en/pricing");
+  await expect(page.getByRole("link", { name: "Book a Free Strategy Call" }).first()).toHaveAttribute("href", "/en/book-a-call");
 });
 
 test("case studies only show authorised real projects, with no invented metrics", async ({ page }) => {

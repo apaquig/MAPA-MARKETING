@@ -1,0 +1,6 @@
+---
+// Bare "/" → Spanish for Spanish-first browsers, English otherwise (x-default is /en). Rendered on demand.
+export const prerender = false;
+const lang = Astro.request.headers.get("accept-language") ?? "";
+return Astro.redirect(/^es/i.test(lang) ? "/es" : "/en", 302);
+---

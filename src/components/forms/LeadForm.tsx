@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState } from "react";
-import { useRouter, useSearchParams } from "next/navigation";
 import type { Locale } from "@/content/types";
 import { services } from "@/content/services";
 import { industries } from "@/content/industries";
@@ -40,8 +39,6 @@ function Field({ locale, name, label, type = "text", autoComplete, required = tr
 }
 
 export function LeadForm({ locale }: { locale: Locale }) {
-  const router = useRouter();
-  const params = useSearchParams();
   const startedAt = useRef(0);
   useEffect(() => { startedAt.current = Date.now(); }, []);
   const started = useRef(false);
@@ -54,6 +51,7 @@ export function LeadForm({ locale }: { locale: Locale }) {
 
   // Hand-off: calculator (sessionStorage) or ?package= / ?plan= buttons from pricing cards.
   useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
     const pkg = params.get("package");
     const plan = params.get("plan");
     if (params.get("source") === "calculator") {
@@ -67,7 +65,7 @@ export function LeadForm({ locale }: { locale: Locale }) {
     }
     const svc = params.get("service");
     if (svc && services.some((x) => x.slug === svc)) setService(svc);
-  }, [params]);
+  }, []);
 
   const quote = useMemo(() => (selection ? buildQuote(selection) : null), [selection]);
   useEffect(() => { if (quote && !quote.isEmpty && !service) {
@@ -122,7 +120,7 @@ export function LeadForm({ locale }: { locale: Locale }) {
       track("form_submit", { form: "lead", success: true }, newEventId());
       track("generate_lead", { service: payload.service || "general", value: quote?.firstMonth ?? 0, currency: "USD" }, eventId);
       clearProposal();
-      router.push(href(locale, "/thank-you"));
+      window.location.assign(href(locale, "/thank-you"));
     } catch {
       setStatus("error");
     }

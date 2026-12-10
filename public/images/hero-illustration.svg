@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 520" fill="none">
+  <defs>
+    <linearGradient id="flame" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe08a"/><stop offset="1" stop-color="#ff6a3d"/></linearGradient>
+    <linearGradient id="scr" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2a2a30"/><stop offset="1" stop-color="#0a0a0b"/></linearGradient>
+    <linearGradient id="rb" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff"/><stop offset=".6" stop-color="#f1f1f4"/><stop offset="1" stop-color="#cfcfd6"/></linearGradient>
+    <linearGradient id="rr" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#ff5a67"/><stop offset="1" stop-color="#d91a2c"/></linearGradient>
+  </defs>
+  <!-- ground blob -->
+  <path d="M40 420q10-60 120-72l300-20q110 6 120 70 0 50-120 70H170Q50 470 40 420z" fill="#5a0a14" opacity=".55"/>
+  <!-- orbit + sparkles -->
+  <ellipse cx="300" cy="170" rx="170" ry="80" stroke="#fff" stroke-opacity=".6" stroke-width="2" stroke-dasharray="7 9" transform="rotate(-18 300 170)"/>
+  <circle cx="430" cy="70" r="9" fill="#fff"/><circle cx="120" cy="120" r="6" fill="#fff" opacity=".7"/><circle cx="520" cy="190" r="5" fill="#fff" opacity=".6"/>
+  <g stroke="#fff" stroke-width="3" stroke-linecap="round"><path d="M70 200h30M85 185v30"/><path d="M520 90h24M532 78v24" opacity=".8"/></g>
+  <path d="M500 250l5 12 12 5-12 5-5 12-5-12-12-5 12-5z" fill="#fff"/>
+  <!-- clouds -->
+  <path d="M30 140q0-16 16-16 5-12 19-9 11-5 19 5 14 0 14 14 0 12-14 12H46q-16 0-16-6z" fill="#fff" opacity=".92"/>
+  <path d="M470 150q0-12 12-12 4-9 15-7 8-4 15 4 11 0 11 10 0 10-11 10h-30q-12 0-12-5z" fill="#fff" opacity=".85"/>
+  <!-- coins left -->
+  <g>
+    <ellipse cx="120" cy="396" rx="52" ry="17" fill="#b8860b"/><rect x="68" y="372" width="104" height="24" fill="#e0a82e"/><ellipse cx="120" cy="372" rx="52" ry="17" fill="#ffd166"/>
+    <ellipse cx="120" cy="348" rx="52" ry="17" fill="#b8860b"/><rect x="68" y="324" width="104" height="24" fill="#e0a82e"/><ellipse cx="120" cy="324" rx="52" ry="17" fill="#ffd166"/>
+    <ellipse cx="120" cy="300" rx="52" ry="17" fill="#b8860b"/><rect x="68" y="276" width="104" height="24" fill="#e0a82e"/><ellipse cx="120" cy="276" rx="52" ry="17" fill="#ffd166"/>
+    <ellipse cx="120" cy="276" rx="34" ry="11" stroke="#b8860b" stroke-width="3"/>
+    <text x="120" y="282" text-anchor="middle" font-family="Arial" font-weight="700" font-size="16" fill="#b8860b">$</text>
+  </g>
+  <!-- laptop base (isometric) -->
+  <path d="M90 396L330 306 540 382 300 480z" fill="#d6d6dc"/>
+  <path d="M90 396L300 480v20L90 416z" fill="#b9b9c1"/><path d="M300 480L540 382v20L300 500z" fill="#a7a7b0"/>
+  <path d="M130 392L330 318 500 380 300 456z" fill="#fff"/>
+  <path d="M176 392L330 334 450 378 296 436z" fill="#1d1d21"/>
+  <g stroke="#fff" stroke-opacity=".35" stroke-width="2"><path d="M200 400L346 345M222 409L362 352M244 418L378 360M266 427L394 368M200 400L296 436M226 390L322 426M252 380L348 416M278 370L374 406M304 360L400 396"/></g>
+  <path d="M376 410L440 386 462 394 398 418z" fill="#e6e6ea"/>
+  <!-- laptop screen -->
+  <path d="M330 306L540 382V150L330 70z" fill="#f4f4f7"/>
+  <path d="M330 306L540 382v10L330 316z" fill="#c9c9cf"/>
+  <path d="M348 290L522 354V176L348 96z" fill="url(#scr)"/>
+  <g>
+    <path d="M372 300l30 11V268l-30-11z" fill="#d91a2c"/>
+    <path d="M412 315l30 11V248l-30-11z" fill="#ff5a67"/>
+    <path d="M452 330l30 11V228l-30-11z" fill="#d91a2c"/>
+    <path d="M492 345l24 9V208l-24-9z" fill="#fff"/>
+  </g>
+  <!-- floating cards -->
+  <path d="M520 235l56 18v62l-56-18z" fill="#fff" opacity=".95"/><path d="M532 285l8 3v-14l-8-3zM546 290l8 3v-26l-8-3zM560 295l8 3v-38l-8-3z" fill="#d91a2c"/>
+  <path d="M510 330l50 16v44l-50-16z" fill="#ffd166"/>
+  <!-- rocket -->
+  <g transform="rotate(16 290 200)">
+    <path d="M290 275q-30 24-26 64h52q4-40-26-64z" fill="url(#flame)"/>
+    <path d="M290 -10c-48 48-58 128-40 220h80c18-92 8-172-40-220z" fill="url(#rb)"/>
+    <path d="M290 -10c-26 26-42 60-48 96h96c-6-36-22-70-48-96z" fill="url(#rr)"/>
+    <circle cx="290" cy="125" r="26" fill="#0a0a0b"/><circle cx="290" cy="125" r="18" fill="#ff8a94"/><circle cx="283" cy="118" r="5" fill="#fff" opacity=".8"/>
+    <path d="M250 165l-42 56 42 8zM330 165l42 56-42 8z" fill="#d91a2c"/>
+    <rect x="248" y="196" width="84" height="14" fill="#d91a2c"/>
+  </g>
+  <!-- trees -->
+  <g><path d="M40 460l16-30 16 30z" fill="#fff"/><path d="M48 476l12-22 12 22z" fill="#ffb3ba"/><path d="M560 440l14-26 14 26z" fill="#fff"/><path d="M530 466l12-22 12 22z" fill="#ffb3ba"/></g>
+</svg>

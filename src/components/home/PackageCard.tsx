@@ -4,7 +4,7 @@ import { href, t, tx } from "@/lib/i18n";
 import { Icon } from "@/components/ui/Icon";
 import { TrackedLink } from "@/components/analytics/TrackedLink";
 
-export function PackageCard({ pkg, locale }: { pkg: OneTimePackage; locale: Locale }) {
+export function PackageCard({ pkg, locale, compact = false }: { pkg: OneTimePackage; locale: Locale; compact?: boolean }) {
   const f = pkg.featured;
   return (
     <article className={`reveal relative flex flex-col rounded-[28px] p-7 sm:p-8 ${f ? "bg-white text-ink shadow-[0_0_0_2px_#E11D2E,0_30px_80px_-20px_rgba(225,29,46,.55)] lg:-my-4" : "border border-white/12 bg-ink-2 text-white"}`}>
@@ -42,14 +42,14 @@ export function PackageCard({ pkg, locale }: { pkg: OneTimePackage; locale: Loca
 
       <h4 className={`mb-3 mt-8 text-xs font-semibold uppercase tracking-[0.16em] ${f ? "text-slate" : "text-steel"}`}>{t(locale, "includes")}</h4>
       <ul className="grid gap-2.5">
-        {pkg.includes.map((x, i) => (
+        {(compact ? pkg.includes.slice(0, 5) : pkg.includes).map((x, i) => (
           <li key={i} className="flex gap-3 text-[15px] leading-6">
             <Icon name="Check" size={18} strokeWidth={2.5} className="mt-0.5 shrink-0 text-red" />
             <span className={i < (pkg.contains?.length ?? 0) ? "font-semibold" : ""}>{tx(x, locale)}</span>
           </li>
         ))}
       </ul>
-      {pkg.notIncluded.length > 0 && (
+      {!compact && pkg.notIncluded.length > 0 && (
         <>
           <h4 className={`mb-3 mt-7 text-xs font-semibold uppercase tracking-[0.16em] ${f ? "text-slate" : "text-steel"}`}>{t(locale, "notIncluded")}</h4>
           <ul className={`grid gap-2 text-sm ${f ? "text-slate" : "text-steel"}`}>

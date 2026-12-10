@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect } from "react";
-import { useSearchParams } from "next/navigation";
 import { track } from "@/lib/track";
 
 /**
@@ -10,12 +9,11 @@ import { track } from "@/lib/track";
  * (or /es/thank-you?booked=1). See README → Analytics.
  */
 export function TrackBooked() {
-  const params = useSearchParams();
   useEffect(() => {
-    if (params.get("booked") === "1") {
+    if (new URLSearchParams(window.location.search).get("booked") === "1") {
       const id = window.setTimeout(() => track("book_appointment", { source: "calendar_redirect" }), 600);
       return () => window.clearTimeout(id);
     }
-  }, [params]);
+  }, []);
   return null;
 }

@@ -1,6 +1,6 @@
 import { defineConfig } from "@playwright/test";
 
-const env = "NEXT_DIST_DIR=.next-e2e NEXT_PUBLIC_SITE_URL=http://localhost:3200 NEXT_PUBLIC_META_PIXEL_ID=1234567890 NEXT_PUBLIC_WHATSAPP_E164=12015550100 GHL_WEBHOOK_URL=http://localhost:3201/hook RATE_LIMIT_MAX=200";
+const env = "PUBLIC_SITE_URL=http://localhost:3200 PUBLIC_META_PIXEL_ID=1234567890 PUBLIC_WHATSAPP_E164=12015550100 GHL_WEBHOOK_URL=http://localhost:3201/hook RATE_LIMIT_MAX=200";
 
 export default defineConfig({
   testDir: "./tests",
@@ -16,7 +16,7 @@ export default defineConfig({
   webServer: [
     { command: "node tests/stub-webhook.mjs", url: "http://localhost:3201/last", reuseExistingServer: true },
     {
-      command: `${env} npm run build && ${env} npm run start -- -p 3200`,
+      command: `${env} npm run build && ${env} HOST=127.0.0.1 PORT=3200 npm run start`,
       url: "http://localhost:3200/api/health",
       timeout: 360_000,
       reuseExistingServer: true,

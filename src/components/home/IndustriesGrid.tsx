@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/ui/Link";
 import type { Locale } from "@/content/types";
 import { industries } from "@/content/industries";
 import { href, t, tx } from "@/lib/i18n";

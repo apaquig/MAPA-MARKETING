@@ -1,24 +1,16 @@
-"use client";
+import type { ComponentProps } from "react";
+import type { TrackEvent } from "@/lib/track";
 
-import Link from "next/link";
-import { useEffect, type ComponentProps } from "react";
-import { track, type TrackEvent } from "@/lib/track";
+type P = Record<string, string | number | boolean>;
+const attrs = (event: TrackEvent, params?: P) => ({ "data-track": event, ...(params ? { "data-track-params": JSON.stringify(params) } : {}) });
 
-export function TrackedLink({ event, params, ...rest }: { event: TrackEvent; params?: Record<string, string | number | boolean> } & ComponentProps<typeof Link>) {
-  return <Link {...rest} onClick={(e) => { track(event, params); rest.onClick?.(e); }} />;
+/** Anchors that fire an analytics event on click. Handled by the delegated listener in `Base.astro` (no per-link JS). */
+export function TrackedLink({ event, params, ...rest }: { event: TrackEvent; params?: P } & ComponentProps<"a">) {
+  return <a {...rest} {...attrs(event, params)} />;
 }
+export const TrackedAnchor = TrackedLink;
 
-export function TrackedAnchor({ event, params, ...rest }: { event: TrackEvent; params?: Record<string, string | number | boolean> } & ComponentProps<"a">) {
-  return <a {...rest} onClick={(e) => { track(event, params); rest.onClick?.(e); }} />;
-}
-
-/** Fires an event once when the page mounts (e.g. view_pricing, view_service). */
-export function TrackOnView({ event, params }: { event: TrackEvent; params?: Record<string, string | number | boolean> }) {
-  useEffect(() => {
-    // wait a tick so the consent state / scripts are ready
-    const id = window.setTimeout(() => track(event, params), 600);
-    return () => window.clearTimeout(id);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
-  return null;
+/** Fires an event once when the page loads (e.g. view_pricing, view_service). Handled in `Base.astro`. */
+export function TrackOnView({ event, params }: { event: TrackEvent; params?: P }) {
+  return <span hidden data-track-view={event} {...(params ? { "data-track-params": JSON.stringify(params) } : {})} />;
 }

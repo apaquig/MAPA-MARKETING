@@ -15,7 +15,7 @@ export const serverEnv = {
     assignedUser: v("GHL_ASSIGNED_USER_ID"),
   },
   meta: {
-    pixelId: v("META_PIXEL_ID") ?? v("NEXT_PUBLIC_META_PIXEL_ID"),
+    pixelId: v("META_PIXEL_ID") ?? v("PUBLIC_META_PIXEL_ID"),
     token: v("META_CAPI_ACCESS_TOKEN"),
     testCode: v("META_CAPI_TEST_EVENT_CODE"),
   },
@@ -23,6 +23,6 @@ export const serverEnv = {
     max: Number(v("RATE_LIMIT_MAX") ?? 5),
     windowMs: Number(v("RATE_LIMIT_WINDOW_SECONDS") ?? 600) * 1000,
   },
-  allowedOrigins: [v("NEXT_PUBLIC_SITE_URL"), ...(v("ALLOWED_ORIGINS")?.split(",").map((s) => s.trim()) ?? [])].filter(Boolean) as string[],
+  allowedOrigins: [v("PUBLIC_SITE_URL"), ...(v("ALLOWED_ORIGINS")?.split(",").map((s) => s.trim()) ?? [])].filter(Boolean) as string[],
   customField: (key: string) => v(`GHL_CF_${key}`),
 };

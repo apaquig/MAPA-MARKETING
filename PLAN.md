@@ -9,7 +9,7 @@
 - `public/images/` holds 12 images (10 real client site screenshots + 2 placeholders `roofing`, `cleaning`). The old `src/data/site.ts` lists real client sites with live URLs. Those are reused as the seed for the case-study system, **flagged as needing written client authorisation** (see `PENDING.md`). No metrics or testimonials existed, so none are shown.
 - The old site's pricing ($499 / $999 / $1,799 websites) conflicts with the new commercial model; it is **replaced** by the packages in the brief.
 - Astro is **removed** (brief: "No utilizar Astro"). Old source remains recoverable from git history (`git show 8152454:src/...`).
-- `.openai/hosting.json` (static hosting of `dist/`) is left untouched; the new app is a Node server (Docker), so it does not apply. Nothing deployed.
+- `.openai/hosting.json` (static hosting of `dist/`) is left untouched; the new app is a Node server, so it does not apply. Nothing deployed.
 
 ## 2. Brand & visual direction
 
@@ -25,19 +25,19 @@ Palette (overrides the brief's provisional blue palette per your instruction: **
 | mist | `#F5F5F6` | alt light bg |
 | steel | `#9A9AA3` | secondary text on dark |
 
-Fonts: Space Grotesk (headings), Inter (body) via `next/font`. Icons: Lucide. Motion: `motion` with `prefers-reduced-motion` respected.
+Fonts: Space Grotesk (headings), Inter (body) via `@fontsource-variable/*` (self-hosted). Icons: Lucide. Motion: `motion` with `prefers-reduced-motion` respected.
 Logo: **provisional** SVG mark (pin + four "pillars") built as a component; replace when the official logo arrives.
 Concept: **MAPA = Marketing · Automation · Positioning · Acquisition** (the four pillars; also "map").
 
 ## 3. Architecture
 
-- **Next.js 16 App Router, React 19, TypeScript (strict), Tailwind CSS v4**, `motion`, `lucide-react`, `zod`.
-- Routes under `/[locale]/…` with `locale ∈ {en, es}`; `/` redirects by `Accept-Language` (default `en`). All pages statically generated (SSG); only `/api/*` is dynamic.
+- **Astro 6 (static output + `@astrojs/node` standalone), React 19 islands, TypeScript (strict), Tailwind CSS v4 (PostCSS)**, `motion`, `lucide-react`, `zod`. Astro 6 rather than 7 because 7.5 needs Node ≥ 22.23.4. Pages are `.astro` files in `src/pages/[locale]/` that render React *views* (`src/views/`, static HTML, no JS) and hydrate only real islands (mobile menu, consent banner, analytics loader, monthly-plans toggle, calculator, lead form, method timeline). Analytics click/view events use `data-track*` attributes plus one delegated listener in `layouts/Base.astro`.
+- Routes under `/[locale]/…` with `locale ∈ {en, es}`; `/` redirects by `Accept-Language` (default `en`). All pages are prerendered; only `/api/*` and the bare `/` redirect run on the Node server.
 - **Single source of truth**: `src/content/*` (packages, services, industries, FAQ, terms, cities, cases, blog, site config). Every component, pricing table and the calculator reads from it. `src/lib/pricing.ts` is the only pricing engine (used by calculator UI *and* the server to recompute totals — never trusts client prices).
 - **Bilingual content** modelled as `{ en, es }` (`Localized<T>`), UI strings in `src/content/dictionary.ts`.
-- **Backend decision**: Next route handlers (`/api/lead`) with the CRM client isolated in `src/server/` (framework-agnostic, can be lifted into a standalone Express service unchanged). Express + MongoDB are **not** introduced: there is no persistent data need yet (the CRM is the system of record). Documented upgrade path in README.
-- **Security**: zod validation, honeypot + min-fill-time, in-memory rate limiter (documented swap to Redis), same-origin check, secrets server-only, security headers + CSP-lite in `next.config.ts`.
-- **Deploy prep**: multi-stage `Dockerfile` (standalone output), `docker-compose.yml` (app + Nginx), `nginx/` config, `.env.example`, Cloudflare notes. **Nothing is deployed.**
+- **Backend decision**: Astro endpoints (`src/pages/api/lead.ts`) with the CRM client isolated in `src/server/` (framework-agnostic, can be lifted into a standalone Express service unchanged). Express + MongoDB are **not** introduced: there is no persistent data need yet (the CRM is the system of record). Documented upgrade path in README.
+- **Security**: zod validation, honeypot + min-fill-time, in-memory rate limiter (documented swap to Redis), same-origin check, secrets server-only, security headers via `src/middleware.ts` (dynamic routes) + Nginx (all responses).
+- **Deploy prep**: Node server (`dist/server/entry.mjs`) behind an optional `nginx/` config, `.env.example`, Cloudflare notes (no Docker). **Nothing is deployed.**
 
 ## 4. Sitemap (each exists in `/en` and `/es`)
 
@@ -90,7 +90,7 @@ GTM (preferred) or GA4, Meta Pixel — loaded **only after consent**. `track()` 
 
 | # | Phase | Output |
 |---|---|---|
-| 1 | Architecture & config | Next scaffold, tsconfig, env, i18n, content skeleton |
+| 1 | Architecture & config | Astro scaffold, tsconfig, env, i18n, content skeleton |
 | 2 | Design system | tokens, UI primitives, layout, logo |
 | 3 | Home | hero ecosystem, problems, bento, method, FAQ, CTAs |
 | 4 | Services & packages | 8 service pages, pricing sections |
@@ -100,7 +100,7 @@ GTM (preferred) or GA4, Meta Pixel — loaded **only after consent**. `track()` 
 | 8 | CRM integration | `/api/lead`, GHL client, forms |
 | 9 | SEO & analytics | metadata, JSON-LD, sitemap, consent, events |
 | 10 | Testing | tsc, lint, build, Playwright (desktop/tablet/mobile), forms, nav |
-| 11 | Production prep | Docker, Nginx, README, PENDING.md |
+| 11 | Production prep | Nginx config, README, PENDING.md |
 
 ## 11. Hard rules followed
 

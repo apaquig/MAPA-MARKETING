@@ -1,0 +1,16 @@
+---
+import Base from "../../layouts/Base.astro";
+import { locales, type Locale } from "@/content/types";
+import View, { meta } from "@/views/Contact";
+import { LeadForm } from "@/components/forms/LeadForm";
+export function getStaticPaths() {
+  return locales.map((locale) => ({ params: { locale } }));
+}
+
+const locale = Astro.params.locale as Locale;
+---
+<Base locale={locale} meta={meta(locale)}>
+  <View locale={locale}>
+    <Fragment slot="form"><LeadForm client:load locale={locale} /></Fragment>
+  </View>
+</Base>

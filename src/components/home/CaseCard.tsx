@@ -1,5 +1,4 @@
-import Image from "next/image";
-import Link from "next/link";
+import Link from "@/components/ui/Link";
 import type { Locale } from "@/content/types";
 import type { CaseStudy } from "@/content/cases";
 import { hasFullStory } from "@/content/cases";
@@ -12,7 +11,7 @@ export function CaseCard({ c, locale }: { c: CaseStudy; locale: Locale }) {
   return (
     <article className="reveal group flex h-full flex-col overflow-hidden rounded-3xl border border-line bg-white transition hover:-translate-y-1 hover:shadow-xl">
       <div className="relative aspect-[3/2] overflow-hidden bg-ink">
-        <Image src={c.image} alt={`${c.client} — ${tx(c.industry, locale)}`} fill sizes="(min-width:1024px) 33vw, (min-width:640px) 50vw, 100vw" className="object-cover object-top transition duration-500 group-hover:scale-[1.03]" />
+        <img src={c.image} alt={`${c.client} — ${tx(c.industry, locale)}`} loading="lazy" decoding="async" className="absolute inset-0 h-full w-full object-cover object-top transition duration-500 group-hover:scale-[1.03]" />
       </div>
       <div className="flex flex-1 flex-col p-6">
         <p className="text-xs font-semibold uppercase tracking-[0.14em] text-red-deep">{tx(c.industry, locale)}</p>

@@ -1,42 +1,44 @@
 import type { Locale } from "@/content/types";
-import { href, t, tx } from "@/lib/i18n";
-import { pillars } from "@/content/site";
+import { href, t } from "@/lib/i18n";
 import { ButtonLink } from "@/components/ui/Button";
-import { Ecosystem } from "@/components/visuals/Ecosystem";
+import { Icon } from "@/components/ui/Icon";
 
 export function Hero({ locale }: { locale: Locale }) {
+  const facts = [
+    { icon: "Phone", text: t(locale, "hero.f1") },
+    { icon: "Languages", text: t(locale, "hero.f2") },
+    { icon: "MapPin", text: t(locale, "hero.f3") },
+    { icon: "BadgeDollarSign", text: t(locale, "hero.f4") },
+  ];
   return (
-    <section aria-labelledby="hero-title" className="relative overflow-hidden bg-ink text-white on-dark">
-      <div aria-hidden="true" className="dot-grid absolute inset-0 [mask-image:radial-gradient(ellipse_at_70%_30%,black,transparent_70%)]" />
-      <div aria-hidden="true" className="absolute -left-40 top-1/3 h-[480px] w-[480px] rounded-full bg-red/10 blur-[120px]" />
-      <div className="container-x relative grid items-center gap-12 pb-20 pt-14 lg:grid-cols-[1.05fr_1fr] lg:gap-8 lg:pb-28 lg:pt-20">
-        <div>
-          <p className="mb-6 inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-4 py-2 text-[11px] font-semibold tracking-[0.2em] text-white/80 sm:text-xs">
-            <span className="h-1.5 w-1.5 rounded-full bg-red" aria-hidden="true" />
-            {t(locale, "hero.eyebrow")}
-          </p>
-          <h1 id="hero-title" className="text-[2.6rem] font-bold leading-[1.02] sm:text-6xl xl:text-7xl">
-            {t(locale, "hero.title1")} <span className="text-red">{t(locale, "hero.title2")}</span>
-          </h1>
-          <p className="mt-6 max-w-xl text-lg leading-8 text-white/75">{t(locale, "hero.desc")}</p>
-          <div className="mt-9 flex flex-col gap-3 sm:flex-row">
-            <ButtonLink href={href(locale, "/book-a-call")}>{t(locale, "cta.book")}</ButtonLink>
-            <ButtonLink href="#services" variant="outline-light" arrow={false}>{t(locale, "cta.explore")}</ButtonLink>
+    <section aria-labelledby="hero-title" className="relative bg-white">
+      <div className="relative overflow-hidden bg-[linear-gradient(110deg,#0a0a0b_0%,#0a0a0b_50%,#3d0910_78%,#a3111d_100%)] text-white on-dark">
+        <svg className="pointer-events-none absolute inset-0 h-full w-full" viewBox="0 0 1440 760" preserveAspectRatio="none" aria-hidden="true">
+          <path d="M0 640C220 560 420 560 640 600s520 20 800-200V0h0v760H0z" fill="#fff" fillOpacity=".14" />
+          <path d="M1440 120C1400 300 1250 420 1120 560c-60 70-180 100-300 80S560 560 380 580 120 660 0 690v70h1440z" fill="#fff" fillOpacity=".28" />
+          <path d="M1440 230C1380 400 1300 480 1200 580s-220 110-360 90-300-80-480-60S100 700 0 720v40h1440z" fill="#fff" />
+        </svg>
+        <div className="container-x relative grid items-center gap-6 pb-44 pt-12 sm:pb-56 sm:pt-16 lg:grid-cols-[0.9fr_1.1fr] lg:pb-64">
+          <div>
+            <p className="text-sm font-medium text-white/85">{t(locale, "hero.eyebrow")}</p>
+            <h1 id="hero-title" className="mt-3 text-[2.5rem] font-bold leading-[1.08] sm:text-5xl xl:text-[3.4rem]">
+              {t(locale, "hero.title1")} {t(locale, "hero.title2")}
+            </h1>
+            <p className="mt-5 max-w-md text-lg leading-8 text-white/90">{t(locale, "hero.desc")}</p>
+            <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+              <ButtonLink href={href(locale, "/book-a-call")}>{t(locale, "cta.book")}</ButtonLink>
+              <ButtonLink href={href(locale, "/pricing")} variant="outline-light" arrow={false}>{t(locale, "cta.seePricing")}</ButtonLink>
+            </div>
           </div>
-          <p className="mt-5 text-sm text-steel">{t(locale, "hero.note")}</p>
+          <img src="/images/hero-illustration.svg" alt="" width="600" height="520" className="mx-auto w-full max-w-lg lg:max-w-none" />
         </div>
-        <Ecosystem locale={locale} />
       </div>
-
-      <div className="relative border-t border-white/10">
-        <ul className="container-x grid divide-white/10 py-2 sm:grid-cols-2 sm:divide-x lg:grid-cols-4">
-          {pillars.map((p) => (
-            <li key={p.id} className="flex items-start gap-4 py-5 sm:px-6 first:sm:pl-0">
-              <span className="font-display text-3xl font-bold text-red">{p.letter}</span>
-              <div>
-                <p className="font-semibold">{tx(p.name, locale)}</p>
-                <p className="mt-1 text-sm leading-6 text-steel">{tx(p.desc, locale)}</p>
-              </div>
+      <div className="container-x relative -mt-28 pb-4 sm:-mt-36">
+        <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          {facts.map((f) => (
+            <li key={f.text} className="flex flex-col items-center gap-3 rounded-xl bg-[#fde8ea] px-5 py-6 text-center">
+              <Icon name={f.icon} size={26} className="text-red" />
+              <span className="font-display text-[15px] font-semibold text-ink">{f.text}</span>
             </li>
           ))}
         </ul>

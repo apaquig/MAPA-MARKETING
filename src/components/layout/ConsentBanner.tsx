@@ -1,16 +1,16 @@
 "use client";
 
-import Link from "next/link";
+import Link from "@/components/ui/Link";
 import { useEffect, useState } from "react";
 import { getConsent, setConsent } from "@/lib/consent";
 import { href, t } from "@/lib/i18n";
 import type { Locale } from "@/content/types";
 
-const OPEN_EVENT = "mapa:consent-open";
+export const OPEN_EVENT = "mapa:consent-open";
 
 export function ConsentReopen({ label }: { label: string }) {
   return (
-    <button type="button" className="hover:text-white hover:underline" onClick={() => window.dispatchEvent(new Event(OPEN_EVENT))}>
+    <button type="button" className="hover:text-white hover:underline" data-consent-open>
       {label}
     </button>
   );
